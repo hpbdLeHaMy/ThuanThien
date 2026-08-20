@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Animation Web</title>
+
+
+    <!-- CSS WEB SINH NHẬT LOAD TRƯỚC -->
+    <link
+        rel="stylesheet"
+        href="birthday.css"
+    >
+
+
+    <!-- CSS MORPH LOAD SAU -->
+    <link
+        rel="stylesheet"
+        href="stylesheet.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         CUSTOM CURSOR
+    ========================== -->
+
+    <div id="custom-cursor">
+
+        <span>VIEW</span>
+
+    </div>
+
+
+
+    <main class="page">
+
+
+        <!-- =================================================
+             TOÀN BỘ 4 SLIDE DÙNG CHUNG 1 MORPH
+        ================================================== -->
+
+        <section class="morph-section">
+
+
+            <div class="morph-stage">
+
+
+                <!-- =========================
+                     TOP
+                ========================== -->
+
+                <div class="top">
+
+                    <span>
+                        LE HA MY
+                    </span>
+
+                    <span>
+                        20/08/2026
+                    </span>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     LOGO CHUNG
+                     HIỆN XUYÊN SUỐT CẢ 4 SLIDE
+                ================================================== -->
+
+                <header class="navbar global-navbar">
+
+                    <a
+                        href="#"
+                        class="logo"
+                    >
+
+                        <img
+                            src="logo.png"
+                            alt="Logo"
+                        >
+
+                    </a>
+
+                </header>
+
+
+
+                <!-- =========================
+                     THREE.JS SAU CHỮ
+                ========================== -->
+
+                <div id="three-back"></div>
+
+
+
+                <!-- =================================================
+                     SLIDE 1
+                ================================================== -->
+
+                <div class="scene scene-1">
+
+
+                    <div class="scene1-title">
+
+                        <span>
+                            ON THIS DAY,
+                        </span>
+
+                        <span>
+                            SUNSHINE
+                        </span>
+
+                        <span>
+                            WAS BORN!
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SLIDE 2
+                ================================================== -->
+
+                <div class="scene scene-2">
+
+
+                    <div class="scene-small scene2-small">
+
+                        FROM THUAN THIEN
+
+                    </div>
+
+
+                    <div class="scene-title scene2-title">
+
+                        <span>
+                            SOMETHING
+                        </span>
+
+                        <span>
+                            SPECIAL
+                        </span>
+
+                        <span>
+                            FOR YOU
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SLIDE 3
+                ================================================== -->
+
+                <div class="scene scene-3">
+
+
+                    <div class="scene-small scene3-small">
+
+                        KEEP SCROLLING
+
+                    </div>
+
+
+                    <br>
+
+
+                    <div class="scene-title scene3-title">
+
+                        <span>
+                            THE JOURNEY JUST START
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     SLIDE 4
+                     WEB SINH NHẬT
+                ================================================== -->
+
+                <div class="scene scene-4">
+
+
+                    <section id="birthday-web">
+
+
+                        <!-- =========================
+                             CIRCLE TRANSITION
+                        ========================== -->
+
+                        <div id="circleWipe">
+
+                            <span id="circleShape"></span>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             PAGE 1
+                        ================================================== -->
+
+                        <div class="container">
+
+
+                            <!--
+                                LOGO CŨ ĐÃ BỎ Ở ĐÂY
+                                vì logo bây giờ nằm ngoài
+                                và xuất hiện xuyên suốt 4 slide
+                            -->
+
+
+                            <div id="page1">
+
+
+                                <div class="slider-container">
+
+
+                                    <img
+                                        src="anh4.jpg"
+                                        class="slide-img left-img"
+                                        alt="Ảnh bên trái"
+                                    >
+
+
+                                    <img
+                                        src="anh2.jpg"
+                                        class="slide-img center-img"
+                                        alt="Ảnh ở giữa"
+                                    >
+
+
+                                    <img
+                                        src="anh3.jpg"
+                                        class="slide-img right-img"
+                                        alt="Ảnh bên phải"
+                                    >
+
+
+                                </div>
+
+
+
+                                <button id="nutso1">
+
+                                    <span>
+                                        Bấm dô đi
+                                    </span>
+
+                                    <b>
+                                        →
+                                    </b>
+
+                                </button>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             PAGE 2
+                        ================================================== -->
+
+                        <div
+                            class="passcode-container"
+                            id="page2"
+                        >
+
+                            <h2>
+                                KÉO ĐẾN CON SỐ ĐẶC BIỆT
+                            </h2>
+
+                            <div
+                                class="stepper-shell"
+                                id="birthdayStepper"
+                                aria-label="Chọn số bằng cách kéo"
+                            >
+                                <div class="stepper-window">
+                                    <div
+                                        class="stepper-track"
+                                        id="stepperTrack"
+                                    ></div>
+
+                                    <div class="stepper-focus" aria-hidden="true"></div>
+                                </div>
+
+                                <div class="stepper-hint">
+                                    Kéo trái / phải
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- =================================================
+                             PAGE 3
+                        ================================================== -->
+
+                        <div id="page3">
+
+
+                            <div id="wishWrapper">
+
+
+                                <!-- =========================
+                                     LỜI CHÚC
+                                ========================== -->
+
+                                <div id="birthdayMessage">
+
+
+                                    <h1 id="title"></h1>
+
+
+                                    <p
+    id="message"
+    class="message"
+    data-lenis-prevent
+>
+Happy Birthday To Le Ha My
+
+<br><br>
+
+It's been a long time since we last saw each other., but I've always been cheering you on and supporting you from afar. I made this website for you because I wanted to give you something memorable, and this was what I came up with ahahhaa. I hope this will make you happy and have more motivation when studying far from home. We've wished each other so many good things already, so this time I just want to be here and encourage you. No matter what choice you make or how things turn out, don't give up  -.- . The road ahead may not always be easy, but I believe the difficult times are also part of the journey.
+
+<br><br>
+
+
+
+
+
+Nay viết tiếng anh cho nó giống gửi thư cho bạn bè quốc tế nha =))
+
+<br><br>
+
+If one day you comeback, let me know !!<br>
+A bright new chapter !
+
+
+                                    </p>
+
+
+                                </div>
+
+
+
+                                <!-- =========================
+                                     FEEDBACK
+                                ========================== -->
+
+                                <div id="feedbackBox">
+
+
+                                    <p id="feedbackLabel">
+
+                                        Hay không
+
+                                    </p>
+
+
+                                    <form id="feedbackForm">
+
+
+                                        <textarea
+                                            id="feedbackText"
+                                            name="message"
+                                            placeholder="Hay thì viết dô đây đi hihi"
+                                            required
+                                        ></textarea>
+
+
+                                        <button
+                                            type="submit"
+                                            id="feedbackSubmit"
+                                        >
+                                            Gửi
+                                        </button>
+
+
+                                    </form>
+
+
+                                    <p id="feedbackThanks">
+
+                                       Ok đã qua rồi, có gì tí đọc nha hihi
+
+                                    </p>
+
+
+                                    <p id="feedbackError">
+
+                                        gửi ko đc rầu
+
+                                    </p>
+
+
+                                </div>
+
+
+
+                                <!-- =========================
+                                     MÀN CHE
+                                ========================== -->
+
+                                <div id="messageCover">
+
+
+                                    <h2>
+                                        Bạn có thư mới !
+                                    </h2>
+
+
+                                    <p>
+                                        Có muốn mở không?
+                                    </p>
+
+
+                                    <div class="choice-box">
+
+
+                                        <button id="openBtn">
+
+                                            Mở đi mở đi
+
+                                        </button>
+
+
+                                        <button id="noBtn">
+
+                                            Không mở 😏
+
+                                        </button>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </section>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     THREE.JS TRƯỚC CHỮ
+                ========================== -->
+
+                <div id="three-front"></div>
+
+
+
+                <!-- =========================
+                     BOTTOM
+                ========================== -->
+
+                <div class="bottom">
+
+
+                    <span>
+
+                        Kéo xuống đi
+
+                    </span>
+
+
+                    <span>
+
+                        ↘
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =================================================
+         LIBRARIES
+    ================================================== -->
+
+
+    <!-- GSAP -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"
+    ></script>
+
+
+
+    <!-- LENIS -->
+
+    <script
+        src="https://unpkg.com/lenis@1.3.13/dist/lenis.min.js"
+    ></script>
+
+
+
+    <!-- CONFETTI -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"
+    ></script>
+
+
+
+    <!-- THREE -->
+
+    <script type="importmap">
+
+    {
+        "imports": {
+            "three":
+            "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+    }
+
+    </script>
+
+
+
+    <!-- MORPH -->
+
+    <script src="js.js"></script>
+
+
+
+    <!-- BIRTHDAY -->
+
+    <script src="birthday.js"></script>
+
+
+
+    <!-- THREE -->
+
+    <script
+        type="module"
+        src="three.js"
+    ></script>
+
+
+</body>
+
+</html>

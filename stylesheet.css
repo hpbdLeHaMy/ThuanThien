@@ -1,0 +1,678 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+}
+
+
+body {
+
+    background: #083d2a;
+
+    color: #f4f0df;
+
+    font-family: Arial, sans-serif;
+
+    cursor: none;
+
+    overflow-x: hidden;
+}
+
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+
+    width: 100%;
+
+}
+
+
+
+/* =========================================================
+   CUSTOM CURSOR
+========================================================= */
+
+#custom-cursor {
+
+    position: fixed;
+
+    width: 20px;
+    height: 20px;
+
+    left: 0;
+    top: 0;
+
+    background: white;
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 999999;
+
+}
+
+
+#custom-cursor span {
+
+    display: none;
+
+}
+
+
+
+/* =========================================================
+   MORPH SECTION
+========================================================= */
+
+.morph-section {
+
+    position: relative;
+
+    height: 820vh;
+
+}
+
+
+
+/* =========================================================
+   MORPH STAGE
+========================================================= */
+
+.morph-stage {
+
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: #083d2a;
+
+    color: #f4f0df;
+
+}
+
+
+
+/* =========================================================
+   TOP / BOTTOM
+========================================================= */
+
+.top,
+.bottom {
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    padding: 20px 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+}
+
+
+.top {
+
+    top: 0;
+
+}
+
+
+.bottom {
+
+    bottom: 0;
+
+}
+
+
+
+/* =========================================================
+   GLOBAL LOGO
+   XUẤT HIỆN XUYÊN SUỐT 4 SLIDE
+========================================================= */
+
+.global-navbar {
+
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    height: 125px !important;
+
+    padding: 0 40px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    box-sizing: border-box;
+
+    z-index: 30 !important;
+
+    pointer-events: none;
+
+}
+
+
+/* logo có thể bấm */
+
+.global-navbar .logo {
+
+    pointer-events: auto;
+
+}
+
+
+/* ảnh logo */
+
+.global-navbar .logo img {
+
+    height: 175px !important;
+
+    width: auto !important;
+
+    display: block;
+
+    margin-top: 100px !important;
+
+}
+
+
+
+/* =========================================================
+   TẤT CẢ SCENE
+========================================================= */
+
+.scene {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+}
+
+
+
+/* =========================================================
+   SLIDE 1
+========================================================= */
+
+.scene-1 {
+
+    opacity: 1;
+
+}
+
+
+.scene1-title {
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size:
+        clamp(
+            55px,
+            10vw,
+            160px
+        );
+
+    line-height: 0.82;
+
+    letter-spacing: -0.07em;
+
+    font-weight: 800;
+
+    will-change:
+        transform,
+        opacity;
+
+}
+
+
+.scene1-title span {
+
+    display: block;
+
+}
+
+
+
+/* =========================================================
+   STYLE CHUNG SLIDE 2 + 3
+========================================================= */
+
+.scene-2,
+.scene-3 {
+
+    flex-direction: column;
+
+    opacity: 0;
+
+}
+
+
+.scene-small {
+
+    margin-bottom: 25px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 0.08em;
+
+    will-change:
+        transform,
+        opacity;
+
+}
+
+
+.scene-title {
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size:
+        clamp(
+            60px,
+            11vw,
+            175px
+        );
+
+    line-height: 0.8;
+
+    letter-spacing: -0.07em;
+
+    font-weight: 800;
+
+    will-change:
+        transform,
+        opacity;
+
+}
+
+
+.scene-title span {
+
+    display: block;
+
+}
+
+
+
+/* =========================================================
+   SLIDE 3
+========================================================= */
+
+.scene3-title {
+
+    font-size:
+        clamp(
+            65px,
+            12vw,
+            185px
+        );
+
+}
+
+
+
+/* =========================================================
+   SLIDE 4
+========================================================= */
+
+.scene-4 {
+
+    opacity: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+}
+
+
+
+/* =========================================================
+   THREE.JS
+========================================================= */
+
+#three-back,
+#three-front {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+}
+
+
+#three-back {
+
+    z-index: 1;
+
+}
+
+
+#three-front {
+
+    z-index: 5;
+
+}
+
+
+#three-back canvas,
+#three-front canvas {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+}
+
+
+
+/* =========================================================
+   BIRTHDAY WEB
+========================================================= */
+
+.scene-4 #birthday-web {
+
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #083d2a !important;
+
+    background-image: none !important;
+
+    overflow: hidden !important;
+
+    transform-origin:
+        center center;
+
+    will-change:
+        transform,
+        opacity;
+
+    cursor: none;
+
+}
+
+
+
+/* =========================================================
+   BIRTHDAY PAGE SIZES
+========================================================= */
+
+.scene-4 #birthday-web .container,
+.scene-4 #birthday-web #page1,
+.scene-4 #birthday-web #page2,
+.scene-4 #birthday-web #page3 {
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    min-height: 100% !important;
+
+    background: #083d2a !important;
+
+    background-image: none !important;
+
+}
+
+
+
+/* =========================================================
+   CONTAINER PAGE 1
+========================================================= */
+
+.scene-4 #birthday-web .container {
+
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    margin: 0 !important;
+
+}
+
+
+
+/* =========================================================
+   PAGE 1
+========================================================= */
+
+.scene-4 #birthday-web #page1 {
+
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    margin: 0 !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+/* =========================================================
+   PAGE 2
+========================================================= */
+
+.scene-4 #birthday-web #page2 {
+
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    margin: 0 !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+/* =========================================================
+   PAGE 3
+========================================================= */
+
+.scene-4 #birthday-web #page3 {
+
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    margin: 0 !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+/* =========================================================
+   XOÁ BACKGROUND ẢNH CŨ
+========================================================= */
+
+.scene-4 #birthday-web,
+.scene-4 #birthday-web .container,
+.scene-4 #birthday-web #page1,
+.scene-4 #birthday-web #page2,
+.scene-4 #birthday-web #page3 {
+
+    background-image:
+        none !important;
+
+    background-color:
+        #083d2a !important;
+
+}
+
+
+
+/* =========================================================
+   CIRCLE WIPE
+========================================================= */
+
+.scene-4 #circleShape {
+
+    background:
+        #083d2a !important;
+
+}
+
+
+
+/* =========================================================
+   BUTTON / INPUT
+========================================================= */
+
+.scene-4 #birthday-web button,
+.scene-4 #birthday-web input,
+.scene-4 #birthday-web textarea {
+
+    pointer-events: auto;
+
+}
+
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+
+    body {
+
+        cursor: auto;
+
+    }
+
+
+    #custom-cursor {
+
+        display: none;
+
+    }
+
+
+    .global-navbar .logo img {
+
+        height: 100px !important;
+
+        margin-top: 10px !important;
+
+    }
+
+
+}
+/* =========================================================
+   FIX PAGE 1 CHE PAGE 2 / PAGE 3
+========================================================= */
+
+.scene-4 #birthday-web .container {
+    z-index: 1 !important;
+}
+
+
+/* PAGE 2 nằm trên PAGE 1 */
+
+.scene-4 #birthday-web #page2 {
+    z-index: 2 !important;
+}
+
+
+/* PAGE 3 nằm trên PAGE 2 */
+
+.scene-4 #birthday-web #page3 {
+    z-index: 3 !important;
+}
+#custom-cursor {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 9999999 !important;
+}
+
+.scene-4 #birthday-web {
+    cursor: none !important;
+}

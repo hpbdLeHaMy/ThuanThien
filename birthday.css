@@ -1,0 +1,1431 @@
+/* ==========================================================
+   RESET & BODY
+   ========================================================== */
+#birthday-web {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: "Arial", sans-serif;
+
+    background-color: #6b9071;
+    background-image: url(https://images.unsplash.com/photo-1689443111287-5c2e129ec756?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    perspective: 1000px;
+}
+#birthday-web .message {
+    width: 100%;
+    height: 240px;
+
+    box-sizing: border-box;
+    padding: 26px 28px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* THÊM 3 DÒNG NÀY */
+    pointer-events: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+
+    color: rgba(255, 255, 255, 0.92);
+
+    font-size: 16px;
+    line-height: 1.75;
+
+    text-align: left;
+
+    background: rgba(0, 0, 0, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 22px;
+}
+#birthday-web .container {
+    z-index: 10;
+}
+
+/* Lớp phủ chuyển cảnh dạng vòng tròn lan toả */
+#birthday-web #circleWipe {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+#birthday-web #circleShape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #6b9071;
+    will-change: transform;
+}
+
+/* Hiệu ứng nhiễu "đang giải mã" trước khi mở khoá thành công */
+@keyframes glitchFlicker {
+    0%   { transform: translate(0, 0) skewX(0deg); filter: none; }
+    10%  { transform: translate(-8px, 3px) skewX(2deg); filter: hue-rotate(90deg) contrast(1.6) saturate(1.5); }
+    20%  { transform: translate(7px, -4px) skewX(-3deg); filter: hue-rotate(-90deg) contrast(1.8) saturate(1.6); }
+    30%  { transform: translate(-6px, 2px) skewX(1deg); filter: hue-rotate(60deg) contrast(1.4); }
+    40%  { transform: translate(8px, -3px) skewX(-2deg); filter: hue-rotate(-60deg) contrast(1.9) saturate(1.7); }
+    50%  { transform: translate(-5px, 4px) skewX(2deg); filter: hue-rotate(120deg) contrast(1.5); }
+    60%  { transform: translate(6px, -2px) skewX(-1deg); filter: hue-rotate(-45deg) contrast(1.7); }
+    70%  { transform: translate(-4px, 1px) skewX(1deg); filter: contrast(1.4) saturate(1.3); }
+    80%  { transform: translate(3px, -2px) skewX(0deg); filter: contrast(1.2); }
+    90%  { transform: translate(-2px, 1px); filter: contrast(1.1); }
+    100% { transform: translate(0, 0) skewX(0deg); filter: none; }
+}
+
+#birthday-web .glitch-active {
+    animation: glitchFlicker 0.45s steps(3, end);
+}
+
+#birthday-web #explosion {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ==========================================================
+   NÚT BẤM DÙNG CHUNG
+   ========================================================== */
+#birthday-web button {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    color: #2C3E50;
+    font-family: "Courier New", Courier, monospace;
+    background-color: #f6eea3;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+    letter-spacing: 0.5px;
+    font-weight: bold;
+}
+
+#birthday-web button:hover {
+    transform: scale(1.1);
+    background-color: #98d7c2;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================
+   HEADER / LOGO
+   ========================================================== */
+#birthday-web .navbar {
+    height: 125px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+#birthday-web .logo {
+    filter: brightness(1.6) drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+
+#birthday-web .logo img {
+    height: 175px;
+    width: auto;
+    display: block;
+    margin-top: 100px;
+}
+
+/* ==========================================================
+   TRANG 1 — SLIDER ẢNH
+   ========================================================== */
+#birthday-web #page1 {
+    transform-origin: left center;
+}
+
+#birthday-web .slider-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
+}
+
+#birthday-web .slide-img {
+    position: absolute;
+    width: 300px;
+    height: 250px;
+    object-fit: cover;
+   
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+#birthday-web .left-img {
+    transform: translateX(-200px) scale(0.85);
+    z-index: 1;
+    opacity: 0.6;
+    object-position: 70%;
+}
+
+#birthday-web .center-img {
+    transform: translateX(0) scale(1.15);
+    z-index: 2;
+    opacity: 1;
+    object-position: 30%;
+}
+
+#birthday-web .right-img {
+    transform: translateX(200px) scale(0.85);
+    z-index: 1;
+    opacity: 0.6;
+  
+   
+}
+
+
+/* Nút "Click vô" trang 1 */
+#birthday-web #nutso1 {
+    position: relative !important;
+    width: 220px;
+    height: 70px;
+    padding: 0 !important;
+    border: none;
+    border-radius: 60px;
+    letter-spacing: 0.2px;
+    background: #84a359;
+    color: #2C3E50;
+    font-family: "Courier New", monospace;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+    display: block !important;
+}
+
+#birthday-web #nutso1 span {
+    position: absolute !important;
+    left: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 5;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+#birthday-web #nutso1 b {
+    position: absolute !important;
+    right: 6px !important;
+    top: 6px !important;
+    width: 58px !important;
+    height: 58px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50%;
+    background: #151515;
+    color: rgb(74, 122, 84);
+    font-size: 28px;
+    z-index: 10;
+    transition: width 0.5s cubic-bezier(.77, 0, .18, 1), border-radius 0.5s ease;
+}
+
+#birthday-web #nutso1:hover b {
+    width: calc(100% - 12px) !important;
+    border-radius: 40px;
+}
+
+#birthday-web #nutso1:hover span {
+    color: rgb(27, 19, 41);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================
+   TRANG 2 — NHẬP PASS
+   ========================================================== */
+#birthday-web #page2 {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 80px;
+    transform-origin: center center !important;
+    position: relative;
+}
+
+#birthday-web #page2 h2 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#birthday-web #passInput {
+    width: 210px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 45px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #333333;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+#birthday-web .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    gap: 20px;
+    justify-content: center;
+}
+
+#birthday-web .key-btn {
+    position: relative;
+    overflow: hidden;
+    width: 60px;
+    height: 60px;
+    font-family: "Courier New", Courier, monospace;
+    background-color: #ffffff;
+    color: #333333;
+    border: none;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.12);
+    transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#birthday-web .key-btn:active {
+    transform: scale(0.9);
+    box-shadow: 0 0 12px rgba(152, 215, 194, 0.9);
+}
+
+/* Hiệu ứng ripple lan toả khi bấm phím */
+#birthday-web .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(107, 144, 113, 0.35);
+    transform: scale(0);
+    animation: rippleAnim 0.5s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes rippleAnim {
+    to {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+
+#birthday-web .clear-btn {
+    background-color: #e2dc6a;
+    color: #ffffff;
+}
+
+#birthday-web .icon-box {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#birthday-web .icon-box img {
+    width: 38px;
+    height: auto;
+    object-fit: contain;
+}
+
+#birthday-web .submit-btn {
+    position: relative;
+    overflow: hidden;
+    margin-top: 30px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#birthday-web .submit-btn:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.08);
+}
+
+/* Trạng thái nhập sai mật khẩu */
+#birthday-web #passInput.input-error {
+    background-color: #ffdcdc !important;
+    color: #c0392b !important;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.55), 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ==========================================================
+   PAGE 3 — MODERN / PREMIUM
+   ========================================================== */
+
+#birthday-web #page3 {
+    display: none;
+    opacity: 1;
+
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   WRAPPER
+   ========================================= */
+
+#birthday-web #wishWrapper {
+
+    position: relative;
+
+    width: min(520px, 90vw);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 18px;
+
+    padding: 26px;
+
+    box-sizing: border-box;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.13);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.22);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+}
+
+
+/* =========================================
+   MESSAGE
+   ========================================= */
+
+#birthday-web #birthdayMessage {
+
+    position: relative;
+
+    z-index: 2;
+
+    opacity: 1;
+
+}
+
+
+#birthday-web #title {
+
+    margin: 0 0 14px 0;
+
+    color: rgba(255, 255, 255, 0.95);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.14em;
+
+    text-transform: uppercase;
+
+}
+
+
+/* KHUNG LỜI CHÚC */
+
+#birthday-web .message {
+
+    width: 100%;
+
+    height: 240px;
+
+    box-sizing: border-box;
+
+    padding:
+        26px
+        28px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    color:
+        rgba(255, 255, 255, 0.92);
+
+    font-size:
+        16px;
+
+    line-height:
+        1.75;
+
+    font-weight:
+        400;
+
+    text-align:
+        left;
+
+    background:
+        rgba(0, 0, 0, 0.12);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+
+    border-radius:
+        22px;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.05);
+
+}
+
+
+/* scrollbar */
+
+#birthday-web .message::-webkit-scrollbar {
+
+    width: 5px;
+
+}
+
+#birthday-web .message::-webkit-scrollbar-track {
+
+    background:
+        transparent;
+
+}
+
+#birthday-web .message::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(255, 255, 255, 0.22);
+
+    border-radius:
+        100px;
+
+}
+
+
+/* =========================================
+   FEEDBACK
+   ========================================= */
+
+#birthday-web #feedbackBox {
+
+    width:
+        100%;
+
+    box-sizing:
+        border-box;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        stretch;
+
+    gap:
+        10px;
+
+}
+
+
+#birthday-web #feedbackLabel {
+
+    margin:
+        0;
+
+    color:
+        rgba(255, 255, 255, 0.55);
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        0.08em;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+#birthday-web #feedbackForm {
+
+    width:
+        100%;
+
+    display:
+        flex;
+
+    flex-direction:
+        row;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+}
+
+
+#birthday-web #feedbackText {
+
+    flex:
+        1;
+
+    min-height:
+        50px;
+
+    max-height:
+        110px;
+
+    padding:
+        14px 16px;
+
+    box-sizing:
+        border-box;
+
+    resize:
+        none;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    border-radius:
+        16px;
+
+    outline:
+        none;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    color:
+        white;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size:
+        14px;
+
+    line-height:
+        1.4;
+
+    transition:
+        border-color .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+
+}
+
+
+#birthday-web #feedbackText::placeholder {
+
+    color:
+        rgba(255, 255, 255, 0.35);
+
+}
+
+
+#birthday-web #feedbackText:focus {
+
+    border-color:
+        rgba(255, 255, 255, 0.30);
+
+    background:
+        rgba(255, 255, 255, 0.10);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* nút gửi */
+
+#birthday-web #feedbackSubmit {
+
+    width:
+        54px;
+
+    height:
+        50px;
+
+    padding:
+        0;
+
+    flex:
+        0 0 auto;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        16px;
+
+    font-size:
+        14px;
+
+    background:
+        rgba(255, 255, 255, 0.92);
+
+    color:
+        #083d2a;
+
+    box-shadow:
+        none;
+
+}
+
+
+#birthday-web #feedbackSubmit:hover {
+
+    transform:
+        translateY(-2px);
+
+    background:
+        white;
+
+}
+
+
+/* =========================================
+   SECRET COVER
+   ========================================= */
+
+#birthday-web #messageCover {
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    /* ĐỔI CHỖ NÀY */
+    background: #071f17;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.35);
+
+    /* không cần blur nền nữa */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+
+/* vòng sáng nền */
+
+#birthday-web #messageCover::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        260px;
+
+    height:
+        260px;
+
+    border-radius:
+        50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0.12),
+            rgba(255,255,255,0) 68%
+        );
+
+    top:
+        50%;
+
+    left:
+        50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    pointer-events:
+        none;
+
+}
+
+
+/* lock icon */
+
+#birthday-web #messageCover h2 {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    margin:
+        0 0 10px 0;
+
+    color:
+        white;
+
+    font-size:
+        24px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        -0.02em;
+
+}
+
+
+#birthday-web #messageCover p {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    margin:
+        0;
+
+    color:
+        rgba(255,255,255,0.56);
+
+    font-size:
+        14px;
+
+}
+
+
+/* =========================================
+   BUTTON AREA
+   ========================================= */
+
+#birthday-web .choice-box {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    display:
+        flex;
+
+    gap:
+        10px;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    margin-top:
+        28px;
+
+}
+
+
+/* reset button style riêng page3 */
+
+#birthday-web .choice-box button {
+
+    position:
+        relative;
+
+    min-width:
+        130px;
+
+    height:
+        48px;
+
+    padding:
+        0 20px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+    border-radius:
+        100px;
+
+    font-size:
+        13px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        0.01em;
+
+    box-shadow:
+        none;
+
+    transition:
+        transform .3s cubic-bezier(.2,.8,.2,1),
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease;
+
+}
+
+
+/* OPEN */
+
+#birthday-web #openBtn {
+
+    background:
+        rgba(255,255,255,0.94);
+
+    color:
+        #083d2a;
+
+}
+
+
+#birthday-web #openBtn:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+        white;
+
+}
+
+
+/* NO */
+
+#birthday-web #noBtn {
+
+    background:
+        rgba(255,255,255,0.06);
+
+    color:
+        rgba(255,255,255,0.75);
+
+}
+
+
+#birthday-web #noBtn:hover {
+
+    background:
+        rgba(255,255,255,0.10);
+
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    #birthday-web #wishWrapper {
+
+        width:
+            92vw;
+
+        padding:
+            18px;
+
+        border-radius:
+            24px;
+
+    }
+
+
+    #birthday-web .message {
+
+        height:
+            220px;
+
+        padding:
+            20px;
+
+        font-size:
+            15px;
+
+    }
+
+
+    #birthday-web #feedbackForm {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    #birthday-web #feedbackSubmit {
+
+        width:
+            100%;
+
+    }
+
+
+    #birthday-web .choice-box {
+
+        flex-direction:
+            column;
+
+        width:
+            100%;
+
+    }
+
+
+    #birthday-web .choice-box button {
+
+        width:
+            100%;
+
+    }
+
+}
+/* ==========================================================
+   TIỆN ÍCH CHUNG (fade helpers)
+   ========================================================== */
+#birthday-web .fade-out {
+    opacity: 0 !important;
+}
+
+#birthday-web .fade-in {
+    opacity: 1 !important;
+}
+
+/* ==========================================================
+   KHUNG NHẬP Ý KIẾN
+   ========================================================== */
+#birthday-web #feedbackBox {
+    width: 440px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#birthday-web #feedbackLabel {
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#birthday-web #feedbackForm {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#birthday-web #feedbackText {
+    width: 100%;
+    min-height: 80px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #333333;
+    font-family: "Arial", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+#birthday-web #feedbackText:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(152, 215, 194, 0.8), 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+#birthday-web #feedbackSubmit {
+    padding: 10px 20px;
+    font-size: 1rem;
+}
+
+#birthday-web #feedbackSubmit:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none !important;
+}
+
+#birthday-web #feedbackThanks {
+    display: none;
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px 18px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+#birthday-web #feedbackError {
+    display: none;
+    margin: 0;
+    color: #ffdcdc;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ===== MERGE OVERRIDES ===== */
+#birthday-web {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    flex-shrink: 0;
+    cursor: auto;
+}
+#birthday-web .navbar {
+    position: absolute;
+}
+#birthday-web,
+#birthday-web *,
+#birthday-web button,
+#birthday-web input,
+#birthday-web textarea {
+    cursor: none !important;
+}
+/* ==========================================================
+   ĐỒNG BỘ VỚI SLIDE 1
+   ========================================================== */
+
+#birthday-web {
+    position: relative;
+
+    width: 100%;
+
+    background: #083d2a;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   PAGE 1
+   ========================= */
+
+#birthday-web .container {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #083d2a;
+}
+
+
+#birthday-web #page1 {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+
+    background: #083d2a;
+}
+
+
+/* =========================
+   PAGE 2
+   ========================= */
+
+#birthday-web #page2 {
+    width: 100%;
+    height: 100vh;
+
+    margin: 0;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #083d2a;
+}
+
+
+/* =========================
+   PAGE 3
+   ========================= */
+
+#birthday-web #page3 {
+    width: 100%;
+    height: 100vh;
+
+    min-height: 100vh;
+
+    margin: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #083d2a;
+}
+
+
+/* =========================
+   XOÁ ẢNH BACKGROUND CŨ
+   ========================= */
+
+#birthday-web,
+#birthday-web .container,
+#birthday-web #page1,
+#birthday-web #page2,
+#birthday-web #page3 {
+    background-image: none !important;
+    background-color: #083d2a;
+}
+
+
+/* =========================
+   MÀU CHUYỂN CẢNH
+   ========================= */
+
+#circleShape {
+    background: #083d2a;
+}
+
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+#birthday-web .navbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+}
+/* ==========================================================
+   PAGE 2 — STEPPER (thay keypad, không ảnh hưởng page khác)
+   ========================================================== */
+#birthday-web #page2 h2 {
+    margin-bottom: 34px;
+}
+
+#birthday-web .stepper-shell {
+    width: min(520px, 88vw);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+#birthday-web .stepper-window {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    cursor: grab;
+    mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+#birthday-web .stepper-window:active {
+    cursor: grabbing;
+}
+
+#birthday-web .stepper-track {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    will-change: transform;
+}
+
+#birthday-web .stepper-number {
+    flex: 0 0 92px;
+    width: 92px;
+    text-align: center;
+    color: #f4f0df;
+    font-family: Arial, sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.28;
+    transform: scale(0.72);
+    transition: opacity 0.16s ease, transform 0.16s ease, filter 0.16s ease;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+#birthday-web .stepper-number.is-near {
+    opacity: 0.55;
+    transform: scale(0.86);
+}
+
+#birthday-web .stepper-number.is-active {
+    opacity: 1;
+    transform: scale(1.5);
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.18));
+}
+
+#birthday-web .stepper-focus {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 86px;
+    height: 86px;
+    border: 1.5px solid rgba(244, 240, 223, 0.58);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+#birthday-web .stepper-hint {
+    margin-top: 12px;
+    color: rgba(244, 240, 223, 0.62);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    #birthday-web .stepper-shell {
+        width: 92vw;
+    }
+
+    #birthday-web .stepper-number {
+        flex-basis: 76px;
+        width: 76px;
+        font-size: 36px;
+    }
+}
